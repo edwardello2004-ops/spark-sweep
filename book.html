@@ -133,8 +133,11 @@
   </section>
 
   <div class="form-wrap">
-    <form id="quoteForm" novalidate>
-      <input class="hp" type="text" id="honey" name="_honey" tabindex="-1" autocomplete="off" aria-hidden="true">
+    <form id="quoteForm" name="quote" method="POST" action="/" data-netlify="true" data-netlify-honeypot="bot-field" novalidate>
+      <input type="hidden" name="form-name" value="quote">
+      <input type="hidden" name="subject" value="New Quote Request">
+      <input type="hidden" name="services" value="">
+      <input class="hp" type="text" id="honey" name="bot-field" tabindex="-1" autocomplete="off" aria-hidden="true">
 
       <div class="card">
         <h2>What do you need?</h2>
@@ -168,7 +171,7 @@
         <div class="fields">
           <div class="full"><label class="f" for="address">Service address</label><input class="i" id="address" name="address" type="text" autocomplete="street-address" required placeholder="Street address, city"></div>
           <div class="full"><label class="f" for="ptype">Property type</label>
-            <select class="i" id="ptype" name="ptype" required>
+            <select class="i" id="ptype" name="property_type" required>
               <option value="" selected disabled>Choose one</option>
               <option>House</option>
               <option>Condo or apartment</option>
@@ -177,8 +180,8 @@
               <option>Construction or renovation site</option>
               <option>Other</option>
             </select></div>
-          <div><label class="f" for="date">Preferred date</label><input class="i" id="date" name="date" type="date" required></div>
-          <div><label class="f" for="time">Preferred time</label><input class="i" id="time" name="time" type="time" required></div>
+          <div><label class="f" for="date">Preferred date</label><input class="i" id="date" name="preferred_date" type="date" required></div>
+          <div><label class="f" for="time">Preferred time</label><input class="i" id="time" name="preferred_time" type="time" required></div>
           <div class="full"><label class="f" for="comments">Additional comments <small>(optional)</small></label><textarea class="i" id="comments" name="comments" placeholder="What are we hauling or cleaning? Stairs, parking, access notes, anything that helps us quote accurately."></textarea></div>
         </div>
       </div>
@@ -212,8 +215,7 @@
 <script src="assets/site.js"></script>
 <script>
 (function () {
-  var EMAIL = 'SparkSweepLtd@gmail.com'; // used only for the mail-us fallback link
-  var FORM_ID = '3b9b6a6def4e8093f8e04af0ce1c1f53'; // FormSubmit random ID (keeps the email out of the form request)
+  var EMAIL = 'SparkSweepLtd@gmail.com'; // used only for the email-us fallback link
   var form = document.getElementById('quoteForm');
   var btn = document.getElementById('submitBtn');
   var alertBox = document.getElementById('formAlert');
@@ -223,7 +225,7 @@
   // No past dates
   var d = new Date();
   var iso = d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0');
-  form.date.min = iso;
+  form.elements.preferred_date.min = iso;
 
   function chosen() {
     return Array.prototype.map.call(form.querySelectorAll('input[name="service"]:checked'), function (i) { return i.value; });
@@ -268,28 +270,38 @@
     btn.textContent = 'Sending…';
 
     var data = {
-      _subject: 'New Quote Request — ' + form.name.value,
-      _template: 'table',
-      _captcha: 'false',
       'Services requested': services.join(', '),
       'Name': form.name.value,
       'Phone': form.phone.value,
       'Email': form.email.value,
       'Service address': form.address.value,
-      'Property type': form.ptype.value,
-      'Preferred date': niceDate(form.date.value),
-      'Preferred time': to12h(form.time.value),
+      'Property type': form.elements.property_type.value,
+      'Preferred date': niceDate(form.elements.preferred_date.value),
+      'Preferred time': to12h(form.elements.preferred_time.value),
       'Additional comments': form.comments.value || '(none)'
     };
 
     try {
-      var res = await fetch('https://formsubmit.co/ajax/' + FORM_ID, {
+      // Netlify Forms: POST url-encoded fields to the site itself
+      var body = new URLSearchParams();
+      body.append('form-name', 'quote');
+      body.append('bot-field', '');
+      body.append('subject', 'New Quote Request — ' + form.name.value);
+      body.append('services', data['Services requested']);
+      body.append('name', data['Name']);
+      body.append('phone', data['Phone']);
+      body.append('email', data['Email']);
+      body.append('address', data['Service address']);
+      body.append('property_type', data['Property type']);
+      body.append('preferred_date', data['Preferred date']);
+      body.append('preferred_time', data['Preferred time']);
+      body.append('comments', data['Additional comments']);
+      var res = await fetch('/', {
         method: 'POST',
-        headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
-        body: JSON.stringify(data)
+        headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
+        body: body.toString()
       });
-      var json = await res.json().catch(function () { return {}; });
-      if (!res.ok || json.success === 'false' || json.success === false) throw new Error(json.message || 'send failed');
+      if (!res.ok) throw new Error('send failed ' + res.status);
 
       form.style.display = 'none';
       var ok = document.getElementById('success');
@@ -297,13 +309,11 @@
       ok.scrollIntoView({ behavior: 'smooth', block: 'center' });
       ok.focus({ preventScroll: true });
     } catch (err) {
-      var lines = Object.keys(data).filter(function (k) { return k.charAt(0) !== '_'; }).map(function (k) { return k + ': ' + data[k]; }).join('\n');
+      var lines = Object.keys(data).map(function (k) { return k + ': ' + data[k]; }).join('\n');
       var mailto = 'mailto:' + EMAIL + '?subject=' + encodeURIComponent('Quote Request — ' + form.name.value) + '&body=' + encodeURIComponent(lines);
       var msg;
       if (location.protocol === 'file:') {
-        msg = 'The form can only send once the site is live online. It does not work when opened as a file on your computer.';
-      } else if (/activat/i.test(String(err && err.message))) {
-        msg = 'This form needs a one-time activation. Check the inbox (and spam) of ' + EMAIL + ' for the FormSubmit activation email and click the link.';
+        msg = 'The form can only send once the site is live on Netlify. It does not work when opened as a file on your computer.';
       } else {
         msg = 'Sorry, we could not send your request.';
       }

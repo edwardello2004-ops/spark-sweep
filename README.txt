@@ -9,12 +9,14 @@ FILES
 PUBLISH
   Drag this whole folder into Netlify (app.netlify.com/drop) or any static host.
 
-QUOTE FORM (FormSubmit)
-  Requests are emailed to SparkSweepLtd@gmail.com.
-  FIRST TIME ONLY: after the site is live, submit one test request. FormSubmit emails an
-  activation link to SparkSweepLtd@gmail.com (check spam). Click it once and the form works.
-  The form does not work when book.html is opened from your computer (file://); it must be live.
-  To change the destination, search for "var EMAIL" in book.html.
+QUOTE FORM (Netlify Forms)
+  The quote form is a Netlify Form named "quote". It only works once the site is deployed on Netlify
+  (it does nothing when book.html is opened from your computer).
+  After the first deploy, in Netlify go to: your site > Forms. You should see "quote".
+  To get an email for each request: Forms > Form notifications > Add notification > Email notification,
+  choose the "quote" form and enter SparkSweepLtd@gmail.com.
+  If "quote" does not appear: Site configuration > Forms > enable form detection, then redeploy.
+  Every submission is also saved in the Forms tab, so nothing is lost if an email is missed.
 
 CONTACT DETAILS TO EDIT
   Phone (647) 999-8958, email, Instagram @SparkSweep and manager "Heve" appear in index.html and book.html.
