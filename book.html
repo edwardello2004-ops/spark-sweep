@@ -1,0 +1,317 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Free Quote | Spark Sweep Ltd. Junk Removal &amp; Cleaning</title>
+<meta name="description" content="Request a free quote from Spark Sweep Ltd. for junk removal or cleaning services in the Greater Toronto Area. Tell us what you need and one of our agents will confirm.">
+<meta name="theme-color" content="#06122e">
+<link rel="icon" href="/favicon.ico" sizes="48x48">
+<link rel="icon" type="image/png" sizes="192x192" href="/assets/favicon-192.png">
+<link rel="apple-touch-icon" href="assets/favicon-192.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Saira+Condensed:ital,wght@1,700;1,900&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/site.css">
+<style>
+  body{background:linear-gradient(180deg,#071433,#06122e 40%)}
+  .page-top{position:relative;padding:150px 0 96px;background:radial-gradient(900px 500px at 85% 0%,rgba(31,127,242,.38),transparent 62%),linear-gradient(180deg,#071433,#0a1c46);overflow:hidden}
+  .page-top .hero-rings{right:-260px;top:-200px;width:700px;height:700px}
+  .page-top h1{font-size:clamp(2.9rem,7vw,5.2rem);margin-bottom:16px;padding-right:.1em;position:relative}
+  .page-top p{color:#c7d6f0;font-size:1.12rem;max-width:56ch;position:relative}
+  .form-wrap{max-width:900px;margin:-44px auto 0;position:relative;z-index:2;padding:0 24px 110px}
+  .card{background:linear-gradient(180deg,rgba(255,255,255,.07),rgba(255,255,255,.025)),#091a3f;border:1px solid var(--line);border-radius:24px;padding:34px;margin-bottom:24px}
+  .card h2{font-size:2rem;margin-bottom:6px}
+  .card .note{color:var(--grey);font-size:.95rem;margin-bottom:24px}
+  .group-title{font:900 italic 1.25rem/1 'Saira Condensed',sans-serif;text-transform:uppercase;color:var(--sky);margin:26px 0 14px;display:flex;align-items:center;gap:14px}
+  .group-title:first-of-type{margin-top:0}
+  .group-title::after{content:'';flex:1;height:1px;background:var(--line)}
+  .tiles{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:12px}
+  .tile{position:relative;display:block;cursor:pointer}
+  .tile input{position:absolute;opacity:0;inset:0;width:100%;height:100%;cursor:pointer;margin:0}
+  .tile-in{display:flex;align-items:center;gap:12px;height:100%;padding:13px 14px;border:1.5px solid var(--line);border-radius:16px;background:rgba(255,255,255,.04);transition:border-color .2s,background .2s,transform .2s}
+  .tile:hover .tile-in{border-color:rgba(76,192,255,.55)}
+  .tile-ic{width:42px;height:42px;border-radius:12px;background:rgba(76,192,255,.12);display:grid;place-items:center;flex:none;transition:background .2s}
+  .tile-ic svg{width:23px;height:23px;stroke:var(--sky);fill:none;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+  .tile b{font-size:.92rem;line-height:1.25;font-weight:600}
+  .tile input:checked + .tile-in{border-color:var(--sky);background:linear-gradient(135deg,rgba(70,182,255,.25),rgba(31,127,242,.2));box-shadow:0 0 0 1px var(--sky),0 10px 26px rgba(31,127,242,.25)}
+  .tile input:checked + .tile-in .tile-ic{background:var(--grad)}
+  .tile input:checked + .tile-in .tile-ic svg{stroke:#fff}
+  .tile input:checked + .tile-in::after{content:'';position:absolute;right:11px;top:9px;width:6px;height:11px;border:solid var(--sky);border-width:0 2px 2px 0;transform:rotate(40deg)}
+  .tile input:focus-visible + .tile-in{outline:3px solid var(--sky);outline-offset:2px}
+  .tiles.invalid .tile-in{border-color:#ff7a86}
+  .err{display:none;color:#ff9aa4;font-size:.92rem;margin-top:12px;font-weight:500}
+  .err.show{display:block}
+  .fields{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+  .fields .full{grid-column:1/-1}
+  label.f{display:block;font-weight:600;font-size:.92rem;margin-bottom:7px}
+  label.f small{font-weight:400;color:var(--grey)}
+  input.i,select.i,textarea.i{width:100%;padding:14px 16px;border-radius:13px;border:1.5px solid var(--line);background:rgba(6,18,46,.6);color:#fff;font:500 1rem 'Inter',sans-serif;transition:border-color .2s,box-shadow .2s}
+  input.i::placeholder,textarea.i::placeholder{color:#6f83ab}
+  input.i:focus,select.i:focus,textarea.i:focus{outline:0;border-color:var(--sky);box-shadow:0 0 0 3px rgba(76,192,255,.25)}
+  input.i:user-invalid,select.i:user-invalid{border-color:#ff7a86}
+  select.i{appearance:none;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%234cc0ff' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 14px center;background-size:18px;padding-right:44px}
+  select.i option{color:#0b1b3d}
+  input[type=date].i,input[type=time].i{color-scheme:dark}
+  textarea.i{min-height:120px;resize:vertical}
+  .hp{position:absolute;left:-9999px;width:1px;height:1px;opacity:0}
+  .submit-row{display:flex;align-items:center;gap:20px;flex-wrap:wrap}
+  .submit-row .btn{padding:17px 38px;font-size:1.08rem}
+  .submit-row span{color:var(--grey);font-size:.92rem}
+  .alert{display:none;margin-top:18px;padding:16px 18px;border-radius:14px;background:rgba(255,122,134,.12);border:1px solid rgba(255,122,134,.5);color:#ffc2c8;font-size:.95rem}
+  .alert.show{display:block}
+  .alert a{color:#fff;font-weight:600}
+  .success{display:none;text-align:center;padding:56px 34px}
+  .success.show{display:block}
+  .success .ok{width:84px;height:84px;margin:0 auto 22px;border-radius:50%;background:var(--grad);display:grid;place-items:center;box-shadow:0 14px 40px rgba(31,127,242,.55)}
+  .success .ok::after{content:'';width:15px;height:30px;border:solid #fff;border-width:0 5px 5px 0;transform:translateY(-3px) rotate(40deg)}
+  .success h2{font-size:2.6rem;margin-bottom:14px}
+  .success p{font-size:1.15rem;color:#d5e2fa;max-width:46ch;margin:0 auto 24px}
+  .success p a{color:var(--sky);font-weight:700;text-decoration:none;white-space:nowrap}
+  @media(max-width:640px){.fields{grid-template-columns:1fr}.card{padding:24px 20px}.tiles{grid-template-columns:1fr 1fr}.tile b{font-size:.84rem}.tile-ic{width:36px;height:36px}.tile-in{padding:11px 10px;gap:9px}}
+  @media(max-width:400px){.tiles{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <symbol id="i-sofa" viewBox="0 0 24 24"><path d="M5 11V8a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v3"/><path d="M3 13a2 2 0 0 1 4 0v2h10v-2a2 2 0 0 1 4 0v5H3z"/><path d="M5 18v2M19 18v2"/></symbol>
+    <symbol id="i-fridge" viewBox="0 0 24 24"><rect x="6" y="2" width="12" height="20" rx="2"/><path d="M6 10h12M9 5.5v2M9 13v3"/></symbol>
+    <symbol id="i-rubble" viewBox="0 0 24 24"><path d="M2 20l6-10 4 5 3-5 7 10z"/><path d="M14 4l2 2M18 3v3M20 6l-2 1"/></symbol>
+    <symbol id="i-garage" viewBox="0 0 24 24"><path d="M3 21V9l9-6 9 6v12"/><path d="M7 21v-8h10v8"/><path d="M7 16h10M7 18.5h10"/></symbol>
+    <symbol id="i-leaf" viewBox="0 0 24 24"><path d="M5 19c0-8 5-14 15-14 0 10-6 15-14 15"/><path d="M5 19c3-5 6-8 10-10"/></symbol>
+    <symbol id="i-bag" viewBox="0 0 24 24"><path d="M8 8c-3 2-4 6-4 9a3 3 0 0 0 3 3h10a3 3 0 0 0 3-3c0-3-1-7-4-9"/><path d="M8 8l-1-4 3 1 2-2 2 2 3-1-1 4"/></symbol>
+    <symbol id="i-building" viewBox="0 0 24 24"><rect x="5" y="3" width="14" height="18" rx="1.5"/><path d="M9 7h2M13 7h2M9 11h2M13 11h2M9 15h2M13 15h2M10 21v-3h4v3"/></symbol>
+    <symbol id="i-truck" viewBox="0 0 24 24"><path d="M2 16V7h11v9"/><path d="M13 10h4l4 4v2h-8"/><circle cx="7" cy="17.5" r="2"/><circle cx="17" cy="17.5" r="2"/></symbol>
+    <symbol id="i-house" viewBox="0 0 24 24"><path d="M3 11l9-7 9 7"/><path d="M5 10v10h14V10"/><path d="M10 20v-6h4v6"/></symbol>
+    <symbol id="i-store" viewBox="0 0 24 24"><path d="M3 9l1.5-5h15L21 9"/><path d="M3 9a3 3 0 0 0 6 0 3 3 0 0 0 6 0 3 3 0 0 0 6 0"/><path d="M5 12v8h14v-8"/></symbol>
+    <symbol id="i-monitor" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="12" rx="1.5"/><path d="M8 20h8M12 16v4"/></symbol>
+    <symbol id="i-key" viewBox="0 0 24 24"><circle cx="8" cy="12" r="4"/><path d="M12 12h9M18 12v3M21 12v2"/></symbol>
+    <symbol id="i-box" viewBox="0 0 24 24"><path d="M3 7l9-4 9 4v10l-9 4-9-4z"/><path d="M3 7l9 4 9-4M12 11v10"/></symbol>
+    <symbol id="i-sparkle" viewBox="0 0 24 24"><path d="M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8z"/><path d="M19 16l.8 2.2L22 19l-2.2.8L19 22l-.8-2.2L16 19l2.2-.8z"/></symbol>
+    <symbol id="i-hammer" viewBox="0 0 24 24"><path d="M14 4l6 6-3 3-6-6z"/><path d="M12 9L4 17a2 2 0 0 0 3 3l8-8"/></symbol>
+    <symbol id="i-hardhat" viewBox="0 0 24 24"><path d="M4 16a8 8 0 0 1 16 0z"/><path d="M3 16h18v3H3z"/><path d="M12 8v8"/></symbol>
+    <symbol id="i-party" viewBox="0 0 24 24"><path d="M4 20l4-12 8 8z"/><path d="M13 4v2M18 6l-1.5 1.5M20 11h-2"/></symbol>
+    <symbol id="i-more" viewBox="0 0 24 24"><circle cx="6" cy="12" r="1.4"/><circle cx="12" cy="12" r="1.4"/><circle cx="18" cy="12" r="1.4"/><rect x="3" y="4" width="18" height="16" rx="4"/></symbol>
+  </defs>
+</svg>
+
+<header class="nav scrolled">
+  <div class="nav-in">
+    <a class="brand" href="index.html" aria-label="Spark Sweep Ltd. home">
+      <img src="assets/logo-badge.png" alt="Spark Sweep Ltd. logo" width="46" height="46">
+      <div><span>Spark Sweep Ltd.</span><small>Junk removal &amp; cleaning</small></div>
+    </a>
+    <ul class="nav-links">
+      <li><a href="index.html">Home</a></li>
+      <li><a href="index.html#services">Services</a></li>
+      <li><a href="index.html#work">Our work</a></li>
+      <li><a href="index.html#contact">Contact</a></li>
+    </ul>
+    <div class="nav-cta">
+      <a class="btn btn-ghost" href="tel:+16479998958">(647) 999-8958</a>
+    </div>
+  </div>
+</header>
+
+<div class="track" aria-hidden="true">
+  <div class="track-fill"></div>
+  <div class="track-icon"><svg viewBox="0 0 24 24"><path d="M2 16V7h11v9"/><path d="M13 10h4l4 4v2h-8"/><circle cx="7" cy="17.5" r="2"/><circle cx="17" cy="17.5" r="2"/></svg></div>
+</div>
+
+<main>
+  <section class="page-top">
+    <svg class="hero-rings" viewBox="0 0 820 820" fill="none" aria-hidden="true">
+      <circle cx="410" cy="410" r="400" stroke="#4cc0ff" stroke-opacity=".35" stroke-width="2"/>
+      <circle cx="410" cy="410" r="350" stroke="#1f7ff2" stroke-opacity=".5" stroke-width="10"/>
+    </svg>
+    <div class="wrap intro">
+      <h1>Get your <span class="blue-text">free quote.</span></h1>
+      <p>Tell us what you need and when. One of our agents will confirm the details and follow up with your quote.</p>
+    </div>
+  </section>
+
+  <div class="form-wrap">
+    <form id="quoteForm" novalidate>
+      <input class="hp" type="text" id="honey" name="_honey" tabindex="-1" autocomplete="off" aria-hidden="true">
+
+      <div class="card">
+        <h2>What do you need?</h2>
+        <p class="note">Pick every service that applies. All fields on this page are required except the comments box.</p>
+
+        <h3 class="group-title">Junk removal</h3>
+        <div class="tiles" id="svcGridJunk"><label class="tile"><input type="checkbox" name="service" value="Furniture Removal"><span class="tile-in"><span class="tile-ic"><svg aria-hidden="true"><use href="#i-sofa"/></svg></span><b>Furniture Removal</b></span></label><label class="tile"><input type="checkbox" name="service" value="Appliance Removal"><span class="tile-in"><span class="tile-ic"><svg aria-hidden="true"><use href="#i-fridge"/></svg></span><b>Appliance Removal</b></span></label><label class="tile"><input type="checkbox" name="service" value="Construction Debris"><span class="tile-in"><span class="tile-ic"><svg aria-hidden="true"><use href="#i-rubble"/></svg></span><b>Construction Debris</b></span></label><label class="tile"><input type="checkbox" name="service" value="Garage and Basement Cleanouts"><span class="tile-in"><span class="tile-ic"><svg aria-hidden="true"><use href="#i-garage"/></svg></span><b>Garage &amp; Basement Cleanouts</b></span></label><label class="tile"><input type="checkbox" name="service" value="Yard Waste and Branches"><span class="tile-in"><span class="tile-ic"><svg aria-hidden="true"><use href="#i-leaf"/></svg></span><b>Yard Waste &amp; Branches</b></span></label><label class="tile"><input type="checkbox" name="service" value="Household Junk"><span class="tile-in"><span class="tile-ic"><svg aria-hidden="true"><use href="#i-bag"/></svg></span><b>Household Junk</b></span></label><label class="tile"><input type="checkbox" name="service" value="Office Cleanouts"><span class="tile-in"><span class="tile-ic"><svg aria-hidden="true"><use href="#i-building"/></svg></span><b>Office Cleanouts</b></span></label><label class="tile"><input type="checkbox" name="service" value="Property Cleanups"><span class="tile-in"><span class="tile-ic"><svg aria-hidden="true"><use href="#i-truck"/></svg></span><b>Property Cleanups</b></span></label></div>
+
+        <h3 class="group-title">Cleaning services</h3>
+        <div class="tiles" id="svcGridClean"><label class="tile"><input type="checkbox" name="service" value="Residential Cleaning"><span class="tile-in"><span class="tile-ic"><svg aria-hidden="true"><use href="#i-house"/></svg></span><b>Residential Cleaning</b></span></label><label class="tile"><input type="checkbox" name="service" value="Commercial Cleaning"><span class="tile-in"><span class="tile-ic"><svg aria-hidden="true"><use href="#i-store"/></svg></span><b>Commercial Cleaning</b></span></label><label class="tile"><input type="checkbox" name="service" value="Office Cleaning"><span class="tile-in"><span class="tile-ic"><svg aria-hidden="true"><use href="#i-monitor"/></svg></span><b>Office Cleaning</b></span></label><label class="tile"><input type="checkbox" name="service" value="Move-In Cleaning"><span class="tile-in"><span class="tile-ic"><svg aria-hidden="true"><use href="#i-key"/></svg></span><b>Move-In Cleaning</b></span></label><label class="tile"><input type="checkbox" name="service" value="Move-Out Cleaning"><span class="tile-in"><span class="tile-ic"><svg aria-hidden="true"><use href="#i-box"/></svg></span><b>Move-Out Cleaning</b></span></label><label class="tile"><input type="checkbox" name="service" value="Deep Cleaning"><span class="tile-in"><span class="tile-ic"><svg aria-hidden="true"><use href="#i-sparkle"/></svg></span><b>Deep Cleaning</b></span></label><label class="tile"><input type="checkbox" name="service" value="Renovation Cleaning"><span class="tile-in"><span class="tile-ic"><svg aria-hidden="true"><use href="#i-hammer"/></svg></span><b>Renovation Cleaning</b></span></label><label class="tile"><input type="checkbox" name="service" value="Post-Construction Cleaning"><span class="tile-in"><span class="tile-ic"><svg aria-hidden="true"><use href="#i-hardhat"/></svg></span><b>Post-Construction Cleaning</b></span></label><label class="tile"><input type="checkbox" name="service" value="Post-Event Cleaning"><span class="tile-in"><span class="tile-ic"><svg aria-hidden="true"><use href="#i-party"/></svg></span><b>Post-Event Cleaning</b></span></label></div>
+
+        <h3 class="group-title">Not sure?</h3>
+        <div class="tiles" id="svcGridOther"><label class="tile"><input type="checkbox" name="service" value="Something else"><span class="tile-in"><span class="tile-ic"><svg aria-hidden="true"><use href="#i-more"/></svg></span><b>Something else</b></span></label></div>
+
+        <p class="err" id="svcError" role="alert">Please choose at least one service.</p>
+      </div>
+
+      <div class="card">
+        <h2>Your details</h2>
+        <p class="note">So we know who to contact.</p>
+        <div class="fields">
+          <div class="full"><label class="f" for="name">Full name</label><input class="i" id="name" name="name" type="text" autocomplete="name" required placeholder="Your name"></div>
+          <div><label class="f" for="phone">Phone number</label><input class="i" id="phone" name="phone" type="tel" autocomplete="tel" required placeholder="(647) 000-0000" pattern="[0-9+()\-\s.]{7,}"></div>
+          <div><label class="f" for="email">Email address</label><input class="i" id="email" name="email" type="email" autocomplete="email" required placeholder="you@example.com"></div>
+        </div>
+      </div>
+
+      <div class="card">
+        <h2>Where and when?</h2>
+        <p class="note">We come to you.</p>
+        <div class="fields">
+          <div class="full"><label class="f" for="address">Service address</label><input class="i" id="address" name="address" type="text" autocomplete="street-address" required placeholder="Street address, city"></div>
+          <div class="full"><label class="f" for="ptype">Property type</label>
+            <select class="i" id="ptype" name="ptype" required>
+              <option value="" selected disabled>Choose one</option>
+              <option>House</option>
+              <option>Condo or apartment</option>
+              <option>Office</option>
+              <option>Commercial space</option>
+              <option>Construction or renovation site</option>
+              <option>Other</option>
+            </select></div>
+          <div><label class="f" for="date">Preferred date</label><input class="i" id="date" name="date" type="date" required></div>
+          <div><label class="f" for="time">Preferred time</label><input class="i" id="time" name="time" type="time" required></div>
+          <div class="full"><label class="f" for="comments">Additional comments <small>(optional)</small></label><textarea class="i" id="comments" name="comments" placeholder="What are we hauling or cleaning? Stairs, parking, access notes, anything that helps us quote accurately."></textarea></div>
+        </div>
+      </div>
+
+      <div class="submit-row">
+        <button class="btn btn-primary" id="submitBtn" type="submit">Request my free quote</button>
+        <span>No cost, no obligation.</span>
+      </div>
+      <div class="alert" id="formAlert" role="alert"></div>
+    </form>
+
+    <div class="card success" id="success" role="status" tabindex="-1">
+      <div class="ok" aria-hidden="true"></div>
+      <h2>Request received</h2>
+      <p>One of our agents will confirm the appointment. If you do not receive a response call us at <a href="tel:+16479998958">(647) 999-8958</a></p>
+      <a class="btn btn-ghost" href="index.html">Back to home</a>
+    </div>
+  </div>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="foot">
+      <a class="brand" href="index.html"><img src="assets/logo-badge.png" alt="" width="46" height="46"><div><span>Spark Sweep Ltd.</span><small>Junk removal &amp; cleaning</small></div></a>
+      <nav aria-label="Footer"><a href="index.html#services">Services</a><a href="index.html#work">Our work</a><a href="tel:+16479998958">(647) 999-8958</a><a href="mailto:SparkSweepLtd@gmail.com">SparkSweepLtd@gmail.com</a></nav>
+    </div>
+    <p class="copy">&copy; <span id="year">2026</span> Spark Sweep Ltd. All rights reserved.</p>
+  </div>
+</footer>
+
+<script src="assets/site.js"></script>
+<script>
+(function () {
+  var EMAIL = 'SparkSweepLtd@gmail.com';
+  var form = document.getElementById('quoteForm');
+  var btn = document.getElementById('submitBtn');
+  var alertBox = document.getElementById('formAlert');
+  var svcErr = document.getElementById('svcError');
+  var grids = document.querySelectorAll('.tiles');
+
+  // No past dates
+  var d = new Date();
+  var iso = d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0');
+  form.date.min = iso;
+
+  function chosen() {
+    return Array.prototype.map.call(form.querySelectorAll('input[name="service"]:checked'), function (i) { return i.value; });
+  }
+  form.addEventListener('change', function (e) {
+    if (e.target.name === 'service' && chosen().length) {
+      svcErr.classList.remove('show');
+      grids.forEach(function (g) { g.classList.remove('invalid'); });
+    }
+  });
+
+  function to12h(v) {
+    if (!v) return '';
+    var p = v.split(':'), h = parseInt(p[0], 10), m = p[1];
+    var s = h >= 12 ? 'PM' : 'AM';
+    h = h % 12; if (h === 0) h = 12;
+    return h + ':' + m + ' ' + s;
+  }
+  function niceDate(v) {
+    if (!v) return '';
+    var p = v.split('-');
+    return new Date(+p[0], +p[1] - 1, +p[2]).toLocaleDateString('en-CA', { weekday: 'long', year: 'numeric', month: 'long', day: 'numeric' });
+  }
+  function showAlert(html) { alertBox.innerHTML = html; alertBox.classList.add('show'); }
+
+  form.addEventListener('submit', async function (e) {
+    e.preventDefault();
+    alertBox.classList.remove('show');
+
+    var services = chosen();
+    if (!services.length) {
+      svcErr.classList.add('show');
+      grids.forEach(function (g) { g.classList.add('invalid'); });
+      document.getElementById('svcGridJunk').scrollIntoView({ behavior: 'smooth', block: 'center' });
+      return;
+    }
+    if (!form.checkValidity()) { form.reportValidity(); return; }
+    if (document.getElementById('honey').value) return; // spam trap
+
+    btn.disabled = true;
+    var label = btn.textContent;
+    btn.textContent = 'Sending…';
+
+    var data = {
+      _subject: 'New Quote Request — ' + form.name.value,
+      _template: 'table',
+      _captcha: 'false',
+      'Services requested': services.join(', '),
+      'Name': form.name.value,
+      'Phone': form.phone.value,
+      'Email': form.email.value,
+      'Service address': form.address.value,
+      'Property type': form.ptype.value,
+      'Preferred date': niceDate(form.date.value),
+      'Preferred time': to12h(form.time.value),
+      'Additional comments': form.comments.value || '(none)'
+    };
+
+    try {
+      var res = await fetch('https://formsubmit.co/ajax/' + EMAIL, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
+        body: JSON.stringify(data)
+      });
+      var json = await res.json().catch(function () { return {}; });
+      if (!res.ok || json.success === 'false' || json.success === false) throw new Error(json.message || 'send failed');
+
+      form.style.display = 'none';
+      var ok = document.getElementById('success');
+      ok.classList.add('show');
+      ok.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      ok.focus({ preventScroll: true });
+    } catch (err) {
+      var lines = Object.keys(data).filter(function (k) { return k.charAt(0) !== '_'; }).map(function (k) { return k + ': ' + data[k]; }).join('\n');
+      var mailto = 'mailto:' + EMAIL + '?subject=' + encodeURIComponent('Quote Request — ' + form.name.value) + '&body=' + encodeURIComponent(lines);
+      var msg;
+      if (location.protocol === 'file:') {
+        msg = 'The form can only send once the site is live online. It does not work when opened as a file on your computer.';
+      } else if (/activat/i.test(String(err && err.message))) {
+        msg = 'This form needs a one-time activation. Check the inbox (and spam) of ' + EMAIL + ' for the FormSubmit activation email and click the link.';
+      } else {
+        msg = 'Sorry, we could not send your request.';
+      }
+      showAlert(msg + ' You can <a href="' + mailto + '">email your request instead</a> or call <a href="tel:+16479998958">(647) 999-8958</a>.');
+      btn.disabled = false;
+      btn.textContent = label;
+    }
+  });
+})();
+</script>
+</body>
+</html>
