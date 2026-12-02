@@ -212,7 +212,8 @@
 <script src="assets/site.js"></script>
 <script>
 (function () {
-  var EMAIL = 'SparkSweepLtd@gmail.com';
+  var EMAIL = 'SparkSweepLtd@gmail.com'; // used only for the mail-us fallback link
+  var FORM_ID = '3b9b6a6def4e8093f8e04af0ce1c1f53'; // FormSubmit random ID (keeps the email out of the form request)
   var form = document.getElementById('quoteForm');
   var btn = document.getElementById('submitBtn');
   var alertBox = document.getElementById('formAlert');
@@ -282,7 +283,7 @@
     };
 
     try {
-      var res = await fetch('https://formsubmit.co/ajax/' + EMAIL, {
+      var res = await fetch('https://formsubmit.co/ajax/' + FORM_ID, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
         body: JSON.stringify(data)
