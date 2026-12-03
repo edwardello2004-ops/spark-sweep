@@ -19,4 +19,4 @@ QUOTE FORM (Netlify Forms)
   Every submission is also saved in the Forms tab, so nothing is lost if an email is missed.
 
 CONTACT DETAILS TO EDIT
-  Phone (647) 999-8958, email, Instagram @SparkSweep and manager "Heve" appear in index.html and book.html.
+  Phone (647) 922-5167, email, Instagram @SparkSweep and manager "Heve" appear in index.html and book.html.
