@@ -287,16 +287,17 @@
       body.append('form-name', 'quote');
       body.append('bot-field', '');
       body.append('subject', 'New Quote Request — ' + form.name.value);
-      // Field names become the labels in the notification email, so they are written to read nicely.
+      // Keep these names identical to the form's inputs so Netlify records every field.
+      // The branded email (netlify/functions/submission-created.js) turns them into nice labels.
       body.append('name', data['Name']);
-      body.append('Phone', data['Phone']);
+      body.append('phone', data['Phone']);
       body.append('email', data['Email']);
-      body.append('Services', data['Services requested']);
-      body.append('Property Type', data['Property type']);
-      body.append('Service Address', data['Service address']);
-      body.append('Preferred Date', data['Preferred date']);
-      body.append('Preferred Time', data['Preferred time']);
-      body.append('Comments', data['Additional comments']);
+      body.append('services', data['Services requested']);
+      body.append('property_type', data['Property type']);
+      body.append('address', data['Service address']);
+      body.append('preferred_date', data['Preferred date']);
+      body.append('preferred_time', data['Preferred time']);
+      body.append('comments', data['Additional comments']);
       var res = await fetch('/', {
         method: 'POST',
         headers: { 'Content-Type': 'application/x-www-form-urlencoded' },

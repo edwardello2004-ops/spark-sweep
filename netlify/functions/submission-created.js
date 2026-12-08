@@ -17,9 +17,9 @@ const CONFIG = {
   defaultTo: 'SparkSweepLtd@gmail.com',
   colors: { header: '#0a1c46', accent: '#1f7ff2', accentText: '#ffffff', page: '#eef2f7', ink: '#0f172a', muted: '#64748b', line: '#e2e8f0' },
   // [label, key as posted by the form]
-  fields: [['Name','name'],['Phone','Phone'],['Email','email'],['Services','Services'],['Property Type','Property Type'],['Service Address','Service Address'],['Preferred Date','Preferred Date'],['Preferred Time','Preferred Time'],['Comments','Comments']],
+  fields: [['Name','name'],['Phone','phone'],['Email','email'],['Services','services'],['Property Type','property_type'],['Service Address','address'],['Preferred Date','preferred_date'],['Preferred Time','preferred_time'],['Comments','comments']],
   // Shown as a highlighted block instead of a table row
-  longFields: ['Comments']
+  longFields: ['comments']
 };
 
 const esc = (v) => String(v == null ? '' : v)
@@ -34,8 +34,8 @@ function received(createdAt) {
 function buildHtml(data, createdAt) {
   const c = CONFIG.colors;
   const name = esc(data.name || 'New customer');
-  const digits = String(data.Phone || '').replace(/\D/g, '');
-  const phoneRaw = digits.length === 10 ? '(' + digits.slice(0, 3) + ') ' + digits.slice(3, 6) + '-' + digits.slice(6) : String(data.Phone || '');
+  const digits = String(data.phone || '').replace(/\D/g, '');
+  const phoneRaw = digits.length === 10 ? '(' + digits.slice(0, 3) + ') ' + digits.slice(3, 6) + '-' + digits.slice(6) : String(data.phone || '');
   const tel = phoneRaw.replace(/[^\d+]/g, '');
   const email = String(data.email || '');
 
@@ -43,12 +43,12 @@ function buildHtml(data, createdAt) {
     '<a href="' + esc(href) + '" style="display:inline-block;padding:11px 20px;margin:0 8px 8px 0;border-radius:8px;font:700 14px Arial,Helvetica,sans-serif;text-decoration:none;' +
     (solid ? 'background:' + c.accent + ';color:' + c.accentText + ';' : 'background:#ffffff;color:' + c.header + ';border:1.5px solid ' + c.header + ';') + '">' + label + '</a>';
 
-  const services = String(data.Services || '').split(/,\s*/).filter(Boolean)
+  const services = String(data.services || '').split(/,\s*/).filter(Boolean)
     .map((s) => '<span style="display:inline-block;margin:0 6px 6px 0;padding:6px 12px;border-radius:999px;background:' + c.accent + '22;color:' + c.header + ';font:700 13px Arial,Helvetica,sans-serif;border:1px solid ' + c.accent + '66;">' + esc(s) + '</span>')
     .join('');
 
   const rows = CONFIG.fields
-    .filter(([label, key]) => key !== 'name' && key !== 'Phone' && key !== 'email' && key !== 'Services' && !CONFIG.longFields.includes(key))
+    .filter(([label, key]) => key !== 'name' && key !== 'phone' && key !== 'email' && key !== 'services' && !CONFIG.longFields.includes(key))
     .map(([label, key], i) => {
       const v = data[key];
       const shown = isEmpty(v) ? '<span style="color:#94a3b8;">&mdash;</span>' : esc(v);
@@ -59,13 +59,14 @@ function buildHtml(data, createdAt) {
   const comments = CONFIG.longFields.map((k) => {
     const v = data[k];
     if (isEmpty(v)) return '';
-    return '<div style="margin-top:22px;"><div style="font:700 12px Arial,Helvetica,sans-serif;letter-spacing:.6px;text-transform:uppercase;color:' + c.muted + ';margin-bottom:8px;">' + esc(k) + '</div>' +
+    const label = (CONFIG.fields.find((x) => x[1] === k) || [k])[0];
+    return '<div style="margin-top:22px;"><div style="font:700 12px Arial,Helvetica,sans-serif;letter-spacing:.6px;text-transform:uppercase;color:' + c.muted + ';margin-bottom:8px;">' + esc(label) + '</div>' +
            '<div style="padding:14px 16px;border-left:4px solid ' + c.accent + ';background:#f8fafc;border-radius:0 8px 8px 0;font:400 15px/1.55 Arial,Helvetica,sans-serif;color:' + c.ink + ';white-space:pre-wrap;">' + esc(v) + '</div></div>';
   }).join('');
 
   return '<!DOCTYPE html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="color-scheme" content="light"></head>' +
   '<body style="margin:0;padding:0;background:' + c.page + ';">' +
-  '<div style="display:none;max-height:0;overflow:hidden;opacity:0;">' + name + ' &middot; ' + esc(phoneRaw) + ' &middot; ' + esc(data.Services || '') + '</div>' +
+  '<div style="display:none;max-height:0;overflow:hidden;opacity:0;">' + name + ' &middot; ' + esc(phoneRaw) + ' &middot; ' + esc(data.services || '') + '</div>' +
   '<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="background:' + c.page + ';"><tr><td align="center" style="padding:24px 12px;">' +
   '<table role="presentation" width="600" cellpadding="0" cellspacing="0" style="width:100%;max-width:600px;background:#ffffff;border-radius:14px;overflow:hidden;box-shadow:0 2px 12px rgba(15,23,42,.08);">' +
     // header
